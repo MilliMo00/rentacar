@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rent a Car Ina – affordable, reliable car rental in Montenegro. Pick up in Tivat, Podgorica, Budva, Kotor and more.">
+<title>Rent a Car Ina – Montenegro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy: #0A1628;
+  --navy-light: #152440;
+  --orange: #FF6B35;
+  --orange-dark: #E55A28;
+  --white: #FFFFFF;
+  --gray-light: #F5F7FA;
+  --gray: #8892A0;
+  --gray-dark: #4A5568;
+  --border: #E2E8F0;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Montserrat', sans-serif; color: var(--navy); background: var(--white); line-height: 1.6; overflow-x: hidden; max-width: 100%; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--navy); text-align: center; margin-bottom: 16px; }
+.section-subtitle { font-size: 1.05rem; color: var(--gray); text-align: center; max-width: 600px; margin: 0 auto 50px; line-height: 1.7; }
+.highlight { color: var(--orange); }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; background: var(--orange); color: white;
+  border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+  transition: var(--transition); cursor: pointer; border: none; font-family: inherit;
+}
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,53,0.4); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border: 2px solid var(--orange); color: var(--orange);
+  border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: var(--transition);
+}
+.btn-outline:hover { background: var(--orange); color: white; transform: translateY(-2px); }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; background: white; color: var(--navy);
+  border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: var(--transition);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,255,255,0.3); }
+.animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 14px 0; transition: var(--transition);
+  background: white;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+.navbar.scrolled {
+  padding: 10px 0;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; }
+.navbar-logo img { height: 44px; width: auto; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  color: var(--navy); font-weight: 600; font-size: 0.82rem;
+  letter-spacing: 0.5px; transition: color 0.2s; text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--orange); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang-switcher { display: flex; gap: 3px; background: var(--gray-light); padding: 4px; border-radius: 50px; }
+.lang-btn {
+  padding: 5px 11px; border-radius: 50px; color: var(--gray-dark);
+  font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+  border: none; background: none; font-family: inherit; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.lang-btn.active { background: var(--orange); color: white; }
+.lang-btn:hover:not(.active) { color: var(--navy); background: var(--border); }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+.burger span { display: block; width: 24px; height: 2px; background: var(--navy); transition: var(--transition); border-radius: 2px; }
+.burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--navy); z-index: 999; flex-direction: column;
+  align-items: center; justify-content: center; gap: 28px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: white; font-size: 1.4rem; font-weight: 700; text-transform: uppercase; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--orange); }
+.mobile-menu .lang-switcher { margin-top: 16px; background: rgba(255,255,255,0.1); }
+
+/* HERO */
+#home {
+  min-height: 100vh;
+  background: linear-gradient(160deg, rgba(10,22,40,0.72) 0%, rgba(10,22,40,0.5) 60%, rgba(10,22,40,0.65) 100%),
+              url('https://images.unsplash.com/photo-1580041065738-e72023775cdc?w=1600&q=85') center/cover no-repeat;
+  display: flex; align-items: center; padding: 120px 0 80px;
+}
+.hero-content { max-width: 680px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,107,53,0.18); border: 1px solid rgba(255,107,53,0.4);
+  color: var(--orange); padding: 8px 18px; border-radius: 50px;
+  font-size: 0.82rem; font-weight: 700; margin-bottom: 24px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.hero-title { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 20px; }
+.hero-subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-bottom: 40px; line-height: 1.7; max-width: 520px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.15); }
+.hero-stat span:first-child { display: block; font-size: 2rem; font-weight: 800; color: var(--orange); }
+.hero-stat span:last-child { font-size: 0.75rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1px; }
+
+/* CALCULATOR */
+#calculator { padding: 80px 0; background: var(--gray-light); }
+.calc-card { background: white; border-radius: var(--radius-lg); padding: 50px; box-shadow: var(--shadow-lg); max-width: 900px; margin: 0 auto; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 30px; }
+.form-group label { display: block; font-weight: 700; font-size: 0.8rem; color: var(--navy); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-group select, .form-group input {
+  width: 100%; padding: 14px 18px; border: 2px solid var(--border);
+  border-radius: var(--radius); font-family: inherit; font-size: 0.9rem;
+  color: var(--navy); background: white; transition: border-color 0.2s; appearance: none;
+}
+.form-group select:focus, .form-group input:focus { outline: none; border-color: var(--orange); }
+.select-wrapper { position: relative; }
+.select-wrapper::after {
+  content: '\f078'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  color: var(--orange); pointer-events: none; font-size: 0.75rem;
+}
+.calc-result {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--navy); border-radius: var(--radius); padding: 24px 32px; gap: 20px;
+}
+.calc-total-text { color: rgba(255,255,255,0.7); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.calc-total-amount { font-size: 2.4rem; font-weight: 800; color: white; }
+.calc-total-amount span { color: var(--orange); }
+.calc-note { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 4px; }
+.calc-actions { display: flex; gap: 14px; align-items: center; }
+
+/* FLEET */
+#fleet { padding: 100px 0; background: white; overflow: hidden; }
+.fleet-filters { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn {
+  padding: 10px 22px; border-radius: 50px; border: 2px solid var(--border);
+  background: white; color: var(--gray-dark); font-weight: 600; font-size: 0.82rem;
+  cursor: pointer; transition: var(--transition); font-family: inherit;
+}
+.filter-btn:hover { border-color: var(--orange); color: var(--orange); }
+.filter-btn.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+/* Carousel */
+.fleet-carousel { position: relative; padding: 16px 0 28px; }
+.fleet-carousel::before, .fleet-carousel::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 90px; z-index: 3; pointer-events: none;
+}
+.fleet-carousel::before { left: 0; background: linear-gradient(to right, white 25%, transparent); }
+.fleet-carousel::after  { right: 0; background: linear-gradient(to left, white 25%, transparent); }
+.carousel-viewport {
+  overflow-x: scroll; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.carousel-viewport::-webkit-scrollbar { display: none; }
+.cars-track { display: flex; gap: 20px; width: max-content; }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 10; width: 44px; height: 44px; border-radius: 50%;
+  background: white; border: 2px solid var(--border); box-shadow: var(--shadow);
+  cursor: pointer; font-size: 0.9rem; color: var(--navy);
+  display: flex; align-items: center; justify-content: center; transition: var(--transition);
+}
+.carousel-btn:hover { background: var(--orange); color: white; border-color: var(--orange); box-shadow: 0 4px 16px rgba(255,107,53,0.35); }
+.carousel-prev { left: 6px; }
+.carousel-next { right: 6px; }
+.car-card {
+  background: white; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border); transition: var(--transition); cursor: pointer;
+  flex-shrink: 0; width: 260px;
+}
+.car-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(255,107,53,0.4); }
+.car-image-wrap {
+  background: var(--gray-light); padding: 20px;
+  height: 180px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.car-image-wrap img { max-height: 140px; width: auto; max-width: 100%; object-fit: contain; transition: transform 0.4s ease; }
+.car-card:hover .car-image-wrap img { transform: scale(1.07); }
+.car-body { padding: 18px; }
+.car-name { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.car-year { font-size: 0.75rem; color: var(--gray); font-weight: 500; margin-bottom: 10px; }
+.car-specs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+.car-spec-tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; background: var(--gray-light); border-radius: 50px;
+  font-size: 0.68rem; font-weight: 600; color: var(--gray-dark);
+}
+.car-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border);
+}
+.car-price { font-size: 1.3rem; font-weight: 800; color: var(--orange); }
+.car-price small { font-size: 0.68rem; color: var(--gray); font-weight: 500; }
+.btn-book {
+  padding: 8px 16px; background: var(--navy); color: white; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 700; transition: var(--transition); cursor: pointer; font-family: inherit;
+}
+.btn-book:hover { background: var(--orange); }
+
+/* PRICES */
+#prices { padding: 100px 0; background: var(--navy); }
+#prices .section-title { color: white; }
+#prices .section-subtitle { color: rgba(255,255,255,0.55); }
+
+/* Discount tier cards */
+.discount-tiers {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 48px;
+}
+.d-tier {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius); padding: 20px 10px; text-align: center;
+  transition: var(--transition); position: relative; cursor: default;
+}
+.d-tier:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+.d-tier.best {
+  background: var(--orange); border-color: var(--orange);
+  box-shadow: 0 8px 30px rgba(255,107,53,0.4); transform: scale(1.05);
+}
+.d-tier.best:hover { transform: scale(1.07) translateY(-2px); }
+.d-tier-badge {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: white; color: var(--orange); font-size: 0.6rem; font-weight: 800;
+  padding: 3px 10px; border-radius: 50px; white-space: nowrap; text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.d-tier-days { font-size: 0.9rem; font-weight: 700; color: rgba(255,255,255,0.7); display: block; margin-bottom: 8px; }
+.d-tier.best .d-tier-days { color: rgba(255,255,255,0.9); }
+.d-tier-pct { font-size: 1.8rem; font-weight: 900; display: block; margin-bottom: 4px; }
+.d-tier:not(.best) .d-tier-pct { color: white; }
+.d-tier.best .d-tier-pct { color: white; }
+.d-tier-pct.no-disc { font-size: 0.9rem; color: rgba(255,255,255,0.45) !important; font-weight: 600; }
+.d-tier-desc { font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.4px; display: block; }
+.d-tier.best .d-tier-desc { color: rgba(255,255,255,0.85); }
+
+/* Table */
+.table-mobile-hint {
+  display: none; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.55);
+  margin-bottom: 14px; letter-spacing: 0.3px;
+}
+.table-mobile-hint i { margin: 0 4px; }
+.prices-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); -webkit-overflow-scrolling: touch; }
+.prices-table { width: 100%; border-collapse: collapse; background: white; min-width: 680px; }
+.prices-table thead tr th { background: var(--navy); color: white; padding: 12px 14px; text-align: center; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
+.prices-table thead tr th:first-child { text-align: left; min-width: 150px; position: sticky; left: 0; z-index: 2; background: var(--navy); }
+.prices-table thead tr th.col-best { background: var(--orange); }
+.prices-table td { padding: 11px 14px; text-align: center; font-size: 0.82rem; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); white-space: nowrap; }
+.prices-table td:first-child { text-align: left; font-weight: 600; font-size: 0.78rem; border-right: 2px solid var(--border); position: sticky; left: 0; background: white; z-index: 1; box-shadow: 2px 0 6px rgba(0,0,0,0.06); }
+.prices-table td.col-best { background: rgba(255,107,53,0.06); font-weight: 700; color: var(--orange); }
+.prices-table tr:last-child td { border-bottom: none; }
+.prices-table tr:nth-child(even) td { background: var(--gray-light); }
+.prices-table tr:nth-child(even) td:first-child { background: var(--gray-light); }
+.prices-table tr:nth-child(even) td.col-best { background: rgba(255,107,53,0.1); }
+.prices-table tr:hover td { background: rgba(255,107,53,0.04); }
+.prices-table tr:hover td:first-child { background: rgba(255,107,53,0.04); }
+.prices-table tr:hover td.col-best { background: rgba(255,107,53,0.14); }
+.th-save { font-size: 0.6rem; display: block; font-weight: 600; opacity: 0.75; margin-top: 2px; }
+
+/* SERVICES */
+#services { padding: 100px 0; background: var(--gray-light); }
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.service-card {
+  background: white; border-radius: var(--radius-lg); padding: 22px 20px;
+  display: flex; align-items: flex-start; gap: 16px;
+  border: 1px solid var(--border); transition: var(--transition);
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(255,107,53,0.35); }
+.service-icon {
+  font-size: 1.5rem; min-width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,107,53,0.1); border-radius: 12px; flex-shrink: 0;
+}
+.service-info h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+.service-price { font-size: 1rem; font-weight: 800; color: var(--orange); }
+.service-desc { font-size: 0.75rem; color: var(--gray); margin-top: 4px; line-height: 1.5; }
+
+/* WHY US */
+#whyus { padding: 100px 0; background: white; }
+.whyus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.whyus-card {
+  padding: 30px 22px; border-radius: var(--radius-lg); border: 1px solid var(--border);
+  transition: var(--transition); text-align: center; position: relative; overflow: hidden;
+}
+.whyus-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--orange), var(--orange-dark));
+  transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+}
+.whyus-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); border-color: rgba(255,107,53,0.3); }
+.whyus-card:hover::after { transform: scaleX(1); }
+.whyus-icon-wrap {
+  width: 62px; height: 62px; margin: 0 auto 16px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,107,53,0.05));
+  border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.9rem; border: 1px solid rgba(255,107,53,0.2); transition: var(--transition);
+}
+.whyus-card:hover .whyus-icon-wrap { background: rgba(255,107,53,0.15); transform: scale(1.08); }
+.whyus-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+.whyus-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.65; }
+.whyus-stat { font-size: 1.5rem; font-weight: 900; color: var(--orange); display: block; margin-bottom: 4px; }
+
+/* REVIEWS */
+#reviews { padding: 100px 0; background: var(--gray-light); overflow: hidden; }
+.reviews-carousel-wrap {
+  position: relative; overflow: hidden; width: 100%; padding: 10px 0 20px;
+}
+.reviews-carousel-wrap::before, .reviews-carousel-wrap::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; pointer-events: none;
+}
+.reviews-carousel-wrap::before { left: 0; background: linear-gradient(to right, var(--gray-light) 20%, transparent); }
+.reviews-carousel-wrap::after  { right: 0; background: linear-gradient(to left, var(--gray-light) 20%, transparent); }
+.reviews-track {
+  display: flex; gap: 22px; width: max-content;
+  animation: reviewsScroll var(--rev-dur, 32s) linear infinite;
+  will-change: transform;
+}
+.reviews-track:hover { animation-play-state: paused; }
+@keyframes reviewsScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--rev-dist, -50%)); }
+}
+.review-card {
+  background: white; border-radius: var(--radius-lg); padding: 28px 26px;
+  border: 1px solid var(--border); transition: var(--transition);
+  flex-shrink: 0; width: 340px;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.review-stars { color: #F59E0B; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+.review-text { font-size: 0.85rem; color: var(--gray-dark); line-height: 1.75; margin-bottom: 18px; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--orange));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+}
+.review-name { font-weight: 700; font-size: 0.86rem; color: var(--navy); }
+.review-country { font-size: 0.76rem; color: var(--gray); }
+
+/* MONTENEGRO */
+#montenegro { padding: 100px 0; background: white; }
+.montenegro-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.montenegro-text h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+.montenegro-text p { color: var(--gray-dark); line-height: 1.8; margin-bottom: 16px; font-size: 0.92rem; }
+.montenegro-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+.montenegro-img img { width: 100%; height: 440px; object-fit: cover; }
+
+/* FOOTER */
+#contact { background: white; padding: 80px 0 0; border-top: 1px solid var(--border); }
+.contact-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 50px; margin-bottom: 60px; }
+.footer-logo img { height: 48px; margin-bottom: 18px; }
+.footer-desc { color: var(--gray); font-size: 0.875rem; line-height: 1.75; margin-bottom: 24px; }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 40px; height: 40px; background: var(--gray-light); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy); font-size: 0.95rem; transition: var(--transition);
+}
+.social-link:hover { background: var(--orange); color: white; transform: translateY(-3px); }
+.footer-col h4 { color: var(--navy); font-weight: 700; margin-bottom: 20px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: var(--gray); font-size: 0.875rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--orange); }
+.contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.contact-item i { color: var(--orange); font-size: 0.9rem; width: 16px; flex-shrink: 0; }
+.contact-item a, .contact-item span { color: var(--gray-dark); font-size: 0.875rem; transition: color 0.2s; }
+.contact-item a:hover { color: var(--orange); }
+.footer-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 0; }
+.footer-bottom { padding: 24px 0; display: flex; align-items: center; justify-content: center; }
+.footer-copy { color: var(--gray); font-size: 0.78rem; text-align: center; }
+
+/* WHATSAPP FLOAT */
+.wa-float {
+  position: fixed; bottom: 30px; right: 30px; width: 58px; height: 58px;
+  background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  z-index: 900; box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: var(--transition); animation: waPulse 2.5s infinite;
+}
+.wa-float:hover { transform: scale(1.12); box-shadow: 0 10px 30px rgba(37,211,102,0.55); animation: none; }
+.wa-float i { color: white; font-size: 1.7rem; }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 6px 40px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1); }
+}
+
+/* SCROLL TOP */
+.scroll-top {
+  position: fixed; bottom: 100px; right: 30px; width: 44px; height: 44px;
+  background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: white; z-index: 800; cursor: pointer; transition: var(--transition);
+  opacity: 0; pointer-events: none; border: none; font-size: 1rem; box-shadow: var(--shadow);
+}
+.scroll-top.visible { opacity: 1; pointer-events: all; }
+.scroll-top:hover { background: var(--orange); transform: translateY(-3px); }
+
+/* CAR MODAL */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.88); z-index: 2000; overflow-y: auto;
+  display: none; padding: 30px 20px; animation: fadeIn 0.3s ease;
+}
+.modal-overlay.open { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-card {
+  background: white; border-radius: var(--radius-lg); max-width: 900px;
+  margin: 0 auto; overflow: hidden; animation: slideUp 0.35s ease;
+}
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  background: var(--navy); padding: 20px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-title { color: white; font-size: 1.2rem; font-weight: 700; }
+.modal-close {
+  width: 36px; height: 36px; background: rgba(255,255,255,0.12); border-radius: 50%;
+  border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: var(--transition);
+}
+.modal-close:hover { background: var(--orange); }
+.modal-body { padding: 40px; }
+.modal-top { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+.modal-image {
+  background: var(--gray-light); border-radius: var(--radius); padding: 30px;
+  display: flex; align-items: center; justify-content: center; min-height: 240px;
+}
+.modal-image img { max-height: 190px; object-fit: contain; }
+.modal-specs h3 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.modal-year-badge {
+  display: inline-block; background: rgba(255,107,53,0.12); color: var(--orange);
+  padding: 4px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 700; margin-bottom: 20px;
+}
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.spec-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; padding: 10px 14px; background: var(--gray-light); border-radius: 10px; }
+.spec-item i { color: var(--orange); width: 14px; text-align: center; flex-shrink: 0; }
+.spec-value { font-weight: 600; color: var(--navy); }
+.spec-label { color: var(--gray); font-size: 0.78rem; }
+.modal-section { margin-bottom: 28px; }
+.modal-section-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+.modal-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.price-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.price-pill {
+  background: var(--gray-light); border-radius: var(--radius); padding: 12px 14px;
+  text-align: center; min-width: 80px; border: 2px solid transparent; transition: var(--transition);
+}
+.price-pill:hover { border-color: var(--orange); background: rgba(255,107,53,0.05); }
+.price-pill .pp-days { font-size: 0.72rem; color: var(--gray); font-weight: 600; display: block; }
+.price-pill .pp-amount { font-size: 1rem; font-weight: 800; color: var(--navy); display: block; margin: 2px 0; }
+.price-pill .pp-save { font-size: 0.65rem; color: var(--orange); font-weight: 700; display: block; }
+.extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.extra-item {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  background: var(--gray-light); border-radius: var(--radius); cursor: pointer;
+  transition: var(--transition); border: 2px solid transparent; user-select: none;
+}
+.extra-item:hover { border-color: var(--orange); }
+.extra-item.checked { border-color: var(--orange); background: rgba(255,107,53,0.06); }
+.extra-item input[type="checkbox"] { accent-color: var(--orange); width: 16px; height: 16px; flex-shrink: 0; }
+.extra-name { font-size: 0.82rem; font-weight: 600; color: var(--navy); flex: 1; }
+.extra-price-tag { font-size: 0.82rem; font-weight: 700; color: var(--orange); white-space: nowrap; }
+.modal-calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.modal-result {
+  background: var(--navy); border-radius: var(--radius); padding: 22px 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px;
+}
+.modal-total-label { color: rgba(255,255,255,0.65); font-size: 0.85rem; font-weight: 600; }
+.modal-total-amount { font-size: 2rem; font-weight: 800; color: white; }
+.modal-total-amount .euro { color: var(--orange); }
+.modal-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.modal-actions .btn-primary, .modal-actions .btn-outline { justify-content: center; flex: 1; min-width: 160px; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .calc-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid > :first-child { grid-column: 1 / -1; }
+  .whyus-grid { grid-template-columns: repeat(2, 1fr); }
+  .discount-tiers { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .lang-switcher { display: none; }
+  .mobile-menu .lang-switcher { display: flex; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .hero-buttons { flex-direction: column; align-items: flex-start; }
+  .hero-buttons .btn-primary, .hero-buttons .btn-white { width: 100%; justify-content: center; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .calc-card { padding: 24px 16px; }
+  .calc-result { flex-direction: column; text-align: center; gap: 14px; }
+  .calc-actions { flex-direction: column; width: 100%; }
+  .calc-actions .btn-primary { justify-content: center; width: 100%; }
+  .car-card { width: 230px; }
+  .carousel-btn { width: 36px; height: 36px; font-size: 0.8rem; }
+  .modal-top { grid-template-columns: 1fr; }
+  .modal-body { padding: 20px 16px; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .extras-grid { grid-template-columns: 1fr; }
+  .modal-calc-grid { grid-template-columns: 1fr; }
+  .modal-actions { flex-direction: column; }
+  .modal-actions .btn-primary, .modal-actions .btn-outline { width: 100%; }
+  .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .montenegro-inner { grid-template-columns: 1fr; gap: 36px; }
+  .montenegro-img img { height: 260px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .whyus-grid { grid-template-columns: 1fr 1fr; }
+  .discount-tiers { grid-template-columns: repeat(3, 1fr); }
+  .fleet-filters { gap: 8px; }
+  .filter-btn { padding: 8px 14px; font-size: 0.78rem; }
+  .table-mobile-hint { display: block; }
+  .fleet-carousel::before, .fleet-carousel::after { width: 40px; }
+  .carousel-prev { left: 2px; }
+  .carousel-next { right: 2px; }
+}
+@media (max-width: 480px) {
+  .section-title { font-size: 1.55rem; }
+  .hero-title { font-size: 1.85rem; }
+  .hero-subtitle { font-size: 0.9rem; }
+  .car-card { width: 200px; }
+  .car-image-wrap { height: 155px; }
+  .price-pills { gap: 6px; }
+  .price-pill { min-width: 58px; padding: 10px 8px; }
+  .whyus-grid { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .discount-tiers { grid-template-columns: repeat(2, 1fr); }
+  .d-tier.best { transform: scale(1.02); }
+  .calc-card { padding: 18px 12px; }
+  .container { padding: 0 12px; }
+  .hero-stats { gap: 16px; }
+  .fleet-filters { gap: 6px; }
+  .filter-btn { padding: 7px 11px; font-size: 0.72rem; }
+  .carousel-btn { display: none; }
+  .fleet-carousel::before, .fleet-carousel::after { width: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="#home" class="navbar-logo">
+        <img src="https://cdn.prod.website-files.com/691b78b5b3f93ca836dcf7f7/6942bf0431b8a51785bb23e4_Snimak%20ekrana%202025-12-17%20153217.png" alt="Rent a Car Ina">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+        <li><a href="#fleet" data-i18n="nav_fleet">Fleet</a></li>
+        <li><a href="#prices" data-i18n="nav_prices">Prices</a></li>
+        <li><a href="#services" data-i18n="nav_services">Services</a></li>
+        <li><a href="#whyus" data-i18n="nav_whyus">Why Us</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="mne">MNE</button>
+        </div>
+        <div class="burger" id="burger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" data-i18n="nav_home">Home</a>
+  <a href="#fleet" data-i18n="nav_fleet">Fleet</a>
+  <a href="#prices" data-i18n="nav_prices">Prices</a>
+  <a href="#services" data-i18n="nav_services">Services</a>
+  <a href="#whyus" data-i18n="nav_whyus">Why Us</a>
+  <a href="#contact" data-i18n="nav_contact">Contact</a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="mne">MNE</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> <span data-i18n="hero_badge">Montenegro</span></div>
+      <h1 class="hero-title" data-i18n="hero_title">Rent a Car in <span class="highlight">Montenegro</span></h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">Explore the breathtaking beauty of Montenegro at your own pace. Affordable, reliable and comfortable car rentals across the country.</p>
+      <div class="hero-buttons">
+        <a href="tel:+38268466066" class="btn-primary"><i class="fas fa-phone"></i> <span data-i18n="hero_call">Call Us</span></a>
+        <a href="mailto:rentacarina.mne@gmail.com" class="btn-white"><i class="fas fa-envelope"></i> <span data-i18n="hero_email">Email Us</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span>14+</span><span data-i18n="stat_cars">Cars Available</span></div>
+        <div class="hero-stat"><span>€25</span><span data-i18n="stat_from">From / Day</span></div>
+        <div class="hero-stat"><span>24/7</span><span data-i18n="stat_support">Support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="container">
+    <h2 class="section-title animate-on-scroll" data-i18n="calc_title">Calculate Your Rental</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="calc_subtitle">Choose your car and dates to get an instant price estimate</p>
+    <div class="calc-card animate-on-scroll">
+      <div class="calc-grid">
+        <div class="form-group">
+          <label data-i18n="calc_car">Select Vehicle</label>
+          <div class="select-wrapper">
+            <select id="calcCar">
+              <option value="" data-i18n-opt="calc_select_car">-- Select a car --</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="calc_start">Pick-up Date</label>
+          <input type="date" id="calcStart">
+        </div>
+        <div class="form-group">
+          <label data-i18n="calc_end">Return Date</label>
+          <input type="date" id="calcEnd">
+        </div>
+      </div>
+      <div class="calc-result">
+        <div>
+          <div class="calc-total-text" data-i18n="calc_total_label">Total Rental Cost</div>
+          <div class="calc-total-amount" id="calcTotal"><span>€</span>—</div>
+          <div class="calc-note" id="calcNote" data-i18n="calc_hint">Select car and dates to calculate</div>
+        </div>
+        <div class="calc-actions">
+          <button class="btn-primary" id="calcBookBtn" onclick="bookViaWhatsAppCalc()">
+            <i class="fab fa-whatsapp"></i> <span data-i18n="calc_book">Book via WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="container">
+    <h2 class="section-title animate-on-scroll" data-i18n="fleet_title">Our Fleet</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="fleet_subtitle">Choose from our selection of modern, reliable, and comfortable rental cars</p>
+    <div class="fleet-filters animate-on-scroll">
+      <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+      <button class="filter-btn" data-filter="automatic" data-i18n="filter_auto">Automatic</button>
+      <button class="filter-btn" data-filter="manual" data-i18n="filter_manual">Manual</button>
+      <button class="filter-btn" data-filter="budget" data-i18n="filter_budget">Under €30</button>
+      <button class="filter-btn" data-filter="mid" data-i18n="filter_mid">€30–50</button>
+      <button class="filter-btn" data-filter="premium" data-i18n="filter_premium">€50+</button>
+    </div>
+    <div class="fleet-carousel animate-on-scroll">
+      <button class="carousel-btn carousel-prev" id="carsPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <div class="carousel-viewport" id="carsViewport">
+        <div class="cars-track" id="carsTrack"></div>
+      </div>
+      <button class="carousel-btn carousel-next" id="carsNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="container">
+    <h2 class="section-title animate-on-scroll" data-i18n="prices_title">Price Table</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="prices_subtitle">The longer you rent, the more you save. Discounts apply automatically.</p>
+
+    <div class="discount-tiers animate-on-scroll">
+      <div class="d-tier">
+        <span class="d-tier-days">1 day</span>
+        <span class="d-tier-pct no-disc">Base</span>
+        <span class="d-tier-desc">standard rate</span>
+      </div>
+      <div class="d-tier">
+        <span class="d-tier-days">3 days</span>
+        <span class="d-tier-pct" style="color:var(--orange)">−5%</span>
+        <span class="d-tier-desc">first savings</span>
+      </div>
+      <div class="d-tier">
+        <span class="d-tier-days">5 days</span>
+        <span class="d-tier-pct" style="color:#FF8C5A">−10%</span>
+        <span class="d-tier-desc">good deal</span>
+      </div>
+      <div class="d-tier best">
+        <div class="d-tier-badge">⭐ Best Value</div>
+        <span class="d-tier-days">7 days</span>
+        <span class="d-tier-pct">−15%</span>
+        <span class="d-tier-desc">most popular</span>
+      </div>
+      <div class="d-tier">
+        <span class="d-tier-days">10 days</span>
+        <span class="d-tier-pct" style="color:#FF8C5A">−20%</span>
+        <span class="d-tier-desc">great savings</span>
+      </div>
+      <div class="d-tier">
+        <span class="d-tier-days">14+ days</span>
+        <span class="d-tier-pct" style="color:var(--orange)">−25%</span>
+        <span class="d-tier-desc">max discount</span>
+      </div>
+    </div>
+
+    <div class="table-mobile-hint animate-on-scroll"><i class="fas fa-left-right"></i> Swipe left / right to see all prices</div>
+    <div class="prices-table-wrap animate-on-scroll">
+      <table class="prices-table" id="pricesTable">
+        <thead>
+          <tr>
+            <th data-i18n="pt_car">Vehicle</th>
+            <th>1 <span data-i18n="pt_day">day</span></th>
+            <th>3 <span data-i18n="pt_days">days</span><span class="th-save">save 5%</span></th>
+            <th>5 <span data-i18n="pt_days">days</span><span class="th-save">save 10%</span></th>
+            <th class="col-best">7 <span data-i18n="pt_days">days</span><span class="th-save">⭐ save 15%</span></th>
+            <th>10 <span data-i18n="pt_days">days</span><span class="th-save">save 20%</span></th>
+            <th>14+ <span data-i18n="pt_days">days</span><span class="th-save">save 25%</span></th>
+          </tr>
+        </thead>
+        <tbody id="pricesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title animate-on-scroll" data-i18n="services_title">Additional Services</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="services_subtitle">Everything you need for a perfect trip through Montenegro</p>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="whyus">
+  <div class="container">
+    <h2 class="section-title animate-on-scroll" data-i18n="whyus_title">Why Choose Us?</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="whyus_subtitle">We make your Montenegro adventure simple, affordable and unforgettable</p>
+    <div class="whyus-grid" id="whyusGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <h2 class="section-title animate-on-scroll" data-i18n="reviews_title">What Our Customers Say</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="reviews_subtitle">Real reviews from real travellers who explored Montenegro with us</p>
+    <div class="reviews-carousel-wrap animate-on-scroll">
+      <div class="reviews-track" id="reviewsTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTENEGRO -->
+<section id="montenegro">
+  <div class="container">
+    <div class="montenegro-inner">
+      <div class="montenegro-text animate-on-scroll">
+        <h2 data-i18n="mne_title">Discover <span class="highlight">Montenegro</span> by Car</h2>
+        <p data-i18n="mne_p1">Montenegro is a country of contrasts — from crystal-clear Adriatic beaches to dramatic mountain roads and medieval old towns. With short distances and breathtaking scenery, driving is by far the best way to explore everything at your own pace.</p>
+        <p data-i18n="mne_p2">A rental car gives you the freedom to discover hidden beaches, national parks like Durmitor and Lovćen, and authentic local villages far beyond the typical tourist routes.</p>
+        <p data-i18n="mne_p3">Whether you're exploring the Bay of Kotor, the Montenegrin Riviera, or venturing into the stunning mountain interior — Rent a Car Ina has the perfect vehicle for your journey.</p>
+        <div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="#calculator" class="btn-primary" data-i18n="mne_cta">Calculate Price</a>
+          <a href="#fleet" class="btn-outline" data-i18n="mne_cta2">View Fleet</a>
+        </div>
+      </div>
+      <div class="montenegro-img animate-on-scroll delay-2">
+        <img src="https://cdn.prod.website-files.com/691b78b5b3f93ca836dcf7f7/69833bf4180d715f3e7e0097_edu-montenegro-kotor-city-walls-fjord-view-1800x0-c-default.jpg" alt="Kotor, Montenegro">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="footer-logo"><img src="https://cdn.prod.website-files.com/691b78b5b3f93ca836dcf7f7/6942bf0431b8a51785bb23e4_Snimak%20ekrana%202025-12-17%20153217.png" alt="Rent a Car Ina"></div>
+        <p class="footer-desc" data-i18n="footer_desc">Affordable, reliable and comfortable car rentals across Montenegro. Your adventure starts here.</p>
+        <div class="social-links">
+          <a href="https://wa.me/38268466066" class="social-link" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="viber://contact?number=%2B38268466066" class="social-link" title="Viber"><i class="fab fa-viber"></i></a>
+          <a href="https://t.me/RentacarINA" class="social-link" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_nav">Navigation</h4>
+        <div class="footer-links">
+          <a href="#home" data-i18n="nav_home">Home</a>
+          <a href="#fleet" data-i18n="nav_fleet">Fleet</a>
+          <a href="#prices" data-i18n="nav_prices">Prices</a>
+          <a href="#services" data-i18n="nav_services">Services</a>
+          <a href="#whyus" data-i18n="nav_whyus">Why Us</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+38268466066">+382 68 466 066</a></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:rentacarina.mne@gmail.com">rentacarina.mne@gmail.com</a></div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span data-i18n="footer_location">Montenegro</span></div>
+        <div class="contact-item"><i class="fas fa-clock"></i><span data-i18n="footer_hours">24/7 available</span></div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p class="footer-copy" data-i18n="footer_copy">Copyright © 2026 Rent a Car Ina. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/38268466066" class="wa-float" target="_blank" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- CAR MODAL -->
+<div class="modal-overlay" id="carModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title" id="modalCarName">Car Details</div>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div class="modal-image"><img id="modalCarImg" src="" alt=""></div>
+        <div class="modal-specs">
+          <h3 id="modalCarTitle"></h3>
+          <div class="modal-year-badge" id="modalCarYear"></div>
+          <div class="spec-grid" id="modalSpecGrid"></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title" data-i18n="modal_prices">Rental Prices</div>
+        <div class="price-pills" id="modalPricePills"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title" data-i18n="modal_extras">Additional Services</div>
+        <div class="extras-grid" id="modalExtras"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title" data-i18n="modal_calc">Calculate Total</div>
+        <div class="modal-calc-grid">
+          <div class="form-group">
+            <label data-i18n="calc_start">Pick-up Date</label>
+            <input type="date" id="modalStart">
+          </div>
+          <div class="form-group">
+            <label data-i18n="calc_end">Return Date</label>
+            <input type="date" id="modalEnd">
+          </div>
+        </div>
+        <div class="modal-result">
+          <div>
+            <div class="modal-total-label" data-i18n="calc_total_label">Total Cost</div>
+            <div class="modal-total-amount"><span class="euro">€</span><span id="modalTotal">—</span></div>
+          </div>
+          <div id="modalBreakdown" style="color:rgba(255,255,255,0.5);font-size:0.78rem;text-align:right;"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-primary" id="modalWhatsApp" onclick="bookModalWhatsApp()">
+            <i class="fab fa-whatsapp"></i> <span data-i18n="calc_book">Book via WhatsApp</span>
+          </button>
+          <a href="tel:+38268466066" class="btn-outline"><i class="fas fa-phone"></i> <span data-i18n="modal_call">Call Us</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// TRANSLATIONS
+// ============================================================
+const T = {
+  en: {
+    nav_home:'Home', nav_fleet:'Fleet', nav_prices:'Prices', nav_services:'Services', nav_whyus:'Why Us', nav_contact:'Contact',
+    hero_badge:'Montenegro', hero_title:'Rent a Car in Montenegro',
+    hero_subtitle:'Explore the breathtaking beauty of Montenegro at your own pace. Affordable, reliable and comfortable car rentals across the country.',
+    hero_call:'Call Us', hero_email:'Email Us',
+    stat_cars:'Cars Available', stat_from:'From / Day', stat_support:'Support',
+    calc_title:'Calculate Your Rental', calc_subtitle:'Choose your car and dates to get an instant price estimate',
+    calc_car:'Select Vehicle', calc_start:'Pick-up Date', calc_end:'Return Date',
+    calc_total_label:'Total Rental Cost', calc_hint:'Select car and dates to calculate',
+    calc_book:'Book via WhatsApp', calc_select_car:'-- Select a car --',
+    fleet_title:'Our Fleet', fleet_subtitle:'Choose from our selection of modern, reliable, and comfortable rental cars',
+    filter_all:'All', filter_auto:'Automatic', filter_manual:'Manual', filter_budget:'Under €30', filter_mid:'€30–50', filter_premium:'€50+',
+    book_btn:'Book Now', view_btn:'View & Book',
+    prices_title:'Price Table', prices_subtitle:'The longer you rent, the more you save. Discounts apply automatically.',
+    pt_car:'Vehicle', pt_day:'day', pt_days:'days',
+    services_title:'Additional Services', services_subtitle:'Everything you need for a perfect trip through Montenegro',
+    whyus_title:'Why Choose Us?', whyus_subtitle:'We make your Montenegro adventure simple, affordable and unforgettable',
+    reviews_title:'What Our Customers Say', reviews_subtitle:'Real reviews from real travellers who explored Montenegro with us',
+    mne_title:'Discover Montenegro by Car',
+    mne_p1:'Montenegro is a country of contrasts — from crystal-clear Adriatic beaches to dramatic mountain roads and medieval old towns. With short distances and breathtaking scenery, driving is by far the best way to explore everything at your own pace.',
+    mne_p2:'A rental car gives you the freedom to discover hidden beaches, national parks like Durmitor and Lovćen, and authentic local villages far beyond the typical tourist routes.',
+    mne_p3:'Whether you\'re exploring the Bay of Kotor, the Montenegrin Riviera, or venturing into the stunning mountain interior — Rent a Car Ina has the perfect vehicle for your journey.',
+    mne_cta:'Calculate Price', mne_cta2:'View Fleet',
+    footer_desc:'Affordable, reliable and comfortable car rentals across Montenegro. Your adventure starts here.',
+    footer_nav:'Navigation', footer_contact:'Contact Us', footer_location:'Montenegro', footer_hours:'24/7 available',
+    footer_copy:'Copyright © 2026 Rent a Car Ina. All rights reserved.',
+    modal_prices:'Rental Prices', modal_extras:'Additional Services', modal_calc:'Calculate Total', modal_call:'Call Us',
+    spec_seats:'Seats', spec_doors:'Doors', spec_trunk:'Trunk', spec_trans:'Transmission', spec_fuel:'Fuel', spec_ac:'Air Conditioning', spec_gps:'Navigation GPS',
+    yes:'Yes', no:'No',
+    days_label:'days', day_label:'day',
+    wa_msg_1:'Hello! I would like to book', wa_msg_2:'from', wa_msg_3:'to', wa_msg_4:'Total',
+    free:'Free'
+  },
+  ru: {
+    nav_home:'Главная', nav_fleet:'Автопарк', nav_prices:'Цены', nav_services:'Услуги', nav_whyus:'Почему мы', nav_contact:'Контакты',
+    hero_badge:'Черногория', hero_title:'Аренда авто в Черногории',
+    hero_subtitle:'Откройте красоту Черногории в своём темпе. Доступная, надёжная и комфортная аренда автомобилей по всей стране.',
+    hero_call:'Позвонить', hero_email:'Написать',
+    stat_cars:'Автомобилей', stat_from:'От / День', stat_support:'Поддержка',
+    calc_title:'Рассчитайте стоимость', calc_subtitle:'Выберите автомобиль и даты для мгновенного расчёта цены',
+    calc_car:'Выберите автомобиль', calc_start:'Дата начала', calc_end:'Дата возврата',
+    calc_total_label:'Итоговая стоимость', calc_hint:'Выберите автомобиль и даты',
+    calc_book:'Забронировать в WhatsApp', calc_select_car:'-- Выберите автомобиль --',
+    fleet_title:'Наш автопарк', fleet_subtitle:'Выберите из нашего парка современных, надёжных и комфортных автомобилей',
+    filter_all:'Все', filter_auto:'Автомат', filter_manual:'Механика', filter_budget:'До €30', filter_mid:'€30–50', filter_premium:'€50+',
+    book_btn:'Забронировать', view_btn:'Смотреть и бронировать',
+    prices_title:'Таблица цен', prices_subtitle:'Чем дольше аренда, тем больше скидка. Скидки применяются автоматически.',
+    pt_car:'Автомобиль', pt_day:'день', pt_days:'дней',
+    services_title:'Дополнительные услуги', services_subtitle:'Всё необходимое для идеальной поездки по Черногории',
+    whyus_title:'Почему выбирают нас?', whyus_subtitle:'Мы делаем ваше путешествие по Черногории простым, доступным и незабываемым',
+    reviews_title:'Отзывы наших клиентов', reviews_subtitle:'Реальные отзывы путешественников, которые открывали Черногорию вместе с нами',
+    mne_title:'Откройте Черногорию на авто',
+    mne_p1:'Черногория — страна контрастов: от кристально чистых пляжей Адриатики до живописных горных дорог и средневековых старых городов. С небольшими расстояниями и потрясающей природой, путешествие на машине — лучший способ всё увидеть.',
+    mne_p2:'Арендованный автомобиль даёт свободу открывать скрытые пляжи, национальные парки Дурмитор и Ловчен, и аутентичные деревни далеко за пределами туристических маршрутов.',
+    mne_p3:'Будь то Которский залив, Черногорская Ривьера или горные пейзажи — Rent a Car Ina найдёт для вас идеальный автомобиль.',
+    mne_cta:'Рассчитать стоимость', mne_cta2:'Смотреть автопарк',
+    footer_desc:'Доступная, надёжная и комфортная аренда авто по всей Черногории. Ваше путешествие начинается здесь.',
+    footer_nav:'Навигация', footer_contact:'Контакты', footer_location:'Черногория', footer_hours:'Поддержка 24/7',
+    footer_copy:'Copyright © 2026 Rent a Car Ina. Все права защищены.',
+    modal_prices:'Стоимость аренды', modal_extras:'Дополнительные услуги', modal_calc:'Рассчитать итог', modal_call:'Позвонить',
+    spec_seats:'Мест', spec_doors:'Дверей', spec_trunk:'Багажник', spec_trans:'Коробка', spec_fuel:'Двигатель', spec_ac:'Кондиционер', spec_gps:'GPS навигация',
+    yes:'Да', no:'Нет',
+    days_label:'дней', day_label:'день',
+    wa_msg_1:'Привет! Хочу забронировать', wa_msg_2:'с', wa_msg_3:'по', wa_msg_4:'Итого',
+    free:'Бесплатно'
+  },
+  mne: {
+    nav_home:'Početna', nav_fleet:'Vozni park', nav_prices:'Cijene', nav_services:'Usluge', nav_whyus:'Zašto mi', nav_contact:'Kontakt',
+    hero_badge:'Crna Gora', hero_title:'Iznajmite auto u Crnoj Gori',
+    hero_subtitle:'Istražite ljepotu Crne Gore u svom ritmu. Pristupačan, pouzdan i udoban rent-a-car po cijeloj Crnoj Gori.',
+    hero_call:'Pozovite nas', hero_email:'Pišite nam',
+    stat_cars:'Vozila', stat_from:'Od / Dan', stat_support:'Podrška',
+    calc_title:'Izračunajte cijenu', calc_subtitle:'Odaberite vozilo i datume za trenutačnu procjenu cijene',
+    calc_car:'Odaberite vozilo', calc_start:'Datum preuzimanja', calc_end:'Datum povratka',
+    calc_total_label:'Ukupna cijena', calc_hint:'Odaberite vozilo i datume',
+    calc_book:'Rezervišite putem WhatsApp', calc_select_car:'-- Odaberite vozilo --',
+    fleet_title:'Naš vozni park', fleet_subtitle:'Odaberite iz naše ponude modernih, pouzdanih i udobnih vozila',
+    filter_all:'Svi', filter_auto:'Automatik', filter_manual:'Manuelni', filter_budget:'Do €30', filter_mid:'€30–50', filter_premium:'€50+',
+    book_btn:'Rezervišite', view_btn:'Pogledajte i rezervišite',
+    prices_title:'Tabela cijena', prices_subtitle:'Što duže iznajmljujete, to više uštedite. Popusti se primjenjuju automatski.',
+    pt_car:'Vozilo', pt_day:'dan', pt_days:'dana',
+    services_title:'Dodatne usluge', services_subtitle:'Sve što trebate za savršeno putovanje kroz Crnu Goru',
+    whyus_title:'Zašto izabrati nas?', whyus_subtitle:'Vaše putovanje Crnom Gorom činimo jednostavnim, povoljnim i nezaboravnim',
+    reviews_title:'Šta kažu naši klijenti', reviews_subtitle:'Pravi recenzije putnika koji su istraživali Crnu Goru sa nama',
+    mne_title:'Otkrijte Crnu Goru autom',
+    mne_p1:'Crna Gora je zemlja kontrasta — od kristalno čistih jadranskih plaža do dramatičnih planinskih puteva i historijskih starih gradova. Sa kratkim rastojanjima i predivnim pejzažima, vožnja je daleko najljepši način istraživanja.',
+    mne_p2:'Iznajmljeno vozilo daje vam slobodu da otkrijete skrivene plaže, nacionalne parkove kao što su Durmitor i Lovćen, i autentična sela daleko od turističkih ruta.',
+    mne_p3:'Bilo da istražujete Boku Kotorsku, Crnogorsku Rivijeru ili planinska predjelja — Rent a Car Ina ima savršeno vozilo za vaše putovanje.',
+    mne_cta:'Izračunaj cijenu', mne_cta2:'Pogledaj vozni park',
+    footer_desc:'Pristupačan, pouzdan i udoban rent-a-car po cijeloj Crnoj Gori. Vaša avantura počinje ovdje.',
+    footer_nav:'Navigacija', footer_contact:'Kontaktirajte nas', footer_location:'Crna Gora', footer_hours:'Dostupni 24/7',
+    footer_copy:'Copyright © 2026 Rent a Car Ina. Sva prava zadržana.',
+    modal_prices:'Cijene iznajmljivanja', modal_extras:'Dodatne usluge', modal_calc:'Izračunajte ukupno', modal_call:'Pozovite nas',
+    spec_seats:'Sjedišta', spec_doors:'Vrata', spec_trunk:'Prtljažnik', spec_trans:'Mjenjač', spec_fuel:'Motor', spec_ac:'Klima uređaj', spec_gps:'GPS navigacija',
+    yes:'Da', no:'Ne',
+    days_label:'dana', day_label:'dan',
+    wa_msg_1:'Zdravo! Želim rezervisati', wa_msg_2:'od', wa_msg_3:'do', wa_msg_4:'Ukupno',
+    free:'Besplatno'
+  }
+};
+
+let currentLang = 'en';
+
+function t(key) { return T[currentLang][key] || T['en'][key] || key; }
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (el.tagName === 'INPUT' || el.tagName === 'SELECT') {
+      el.placeholder = t(key);
+    } else {
+      if (key === 'hero_title') {
+        el.innerHTML = t(key).replace('Montenegro', '<span class="highlight">Montenegro</span>').replace('Черногории', '<span class="highlight">Черногории</span>').replace('Crnoj Gori', '<span class="highlight">Crnoj Gori</span>');
+      } else if (key === 'mne_title') {
+        el.innerHTML = t(key).replace('Montenegro', '<span class="highlight">Montenegro</span>').replace('Черногорию', '<span class="highlight">Черногорию</span>').replace('Crnu Goru', '<span class="highlight">Crnu Goru</span>');
+      } else {
+        el.textContent = t(key);
+      }
+    }
+  });
+  document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-opt');
+    el.textContent = t(key);
+  });
+  rebuildPricesTable();
+  rebuildCarsGrid();
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  applyTranslations();
+}
+
+// ============================================================
+// CAR DATA
+// ============================================================
+const cars = [
+  {
+    id:'skoda-kodiaq', name:'Škoda Kodiaq', year:2021,
+    transmission:'automatic', fuel:'Diesel 2.0', price:90,
+    seats:7, doors:5, trunk:'720L', ac:true, gps:true,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/6a1ed2716455af0d4572bedb_ea3a1a6d-01c4-4e07-81b6-cb6af089a928.png',
+    category:'premium'
+  },
+  {
+    id:'hyundai-i20-2020', name:'Hyundai i20', year:2020,
+    transmission:'automatic', fuel:'1.4 Petrol', price:40,
+    seats:5, doors:5, trunk:'311L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69c143450067b5ac8b2f3407_ChatGPT%20Image%20Mar%2023%2C%202026%2C%2002_42_01%20PM.png',
+    category:'mid'
+  },
+  {
+    id:'hyundai-i20-2019', name:'Hyundai i20', year:2019,
+    transmission:'automatic', fuel:'1.4 Petrol', price:40,
+    seats:5, doors:5, trunk:'311L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69b196182d285b1bd4a19855_509d2652-7afd-4dae-b4e1-3d74df3b0729-removebg-preview.png',
+    category:'mid'
+  },
+  {
+    id:'chevrolet-spark', name:'Chevrolet Spark', year:2013,
+    transmission:'manual', fuel:'1.0 Petrol', price:25,
+    seats:5, doors:5, trunk:'170L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69b1a4527f0fcb755d3bd7e1_6928754f3ef265ffa9aa8c6a_ChatGPT_Image_Nov_27__2025__04_58_36_PM-removebg-preview.png',
+    category:'budget'
+  },
+  {
+    id:'citroen-c3', name:'Citroën C3', year:2014,
+    transmission:'automatic', fuel:'1.4 HDI Diesel', price:30,
+    seats:5, doors:5, trunk:'300L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69287493a54a6c2c6ea9cb1a_5cdfb154-4213-4204-bd9f-b9c8cb2dac29.png',
+    category:'mid'
+  },
+  {
+    id:'suzuki-swift', name:'Suzuki Swift', year:2012,
+    transmission:'automatic', fuel:'1.5 GS Petrol', price:25,
+    seats:5, doors:5, trunk:'210L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/6928737cc6ae82c8a4947215_ChatGPT%20Image%20Nov%2027%2C%202025%2C%2004_50_43%20PM.png',
+    category:'budget'
+  },
+  {
+    id:'toyota-yaris-2011', name:'Toyota Yaris', year:2011,
+    transmission:'automatic', fuel:'1.33 Petrol', price:30,
+    seats:5, doors:5, trunk:'286L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/6996d9c5a9b1b019aa67d66a_ChatGPT%20Image%20Feb%2019%2C%202026%2C%2010_36_58%20AM.png',
+    category:'mid'
+  },
+  {
+    id:'toyota-yaris-2022', name:'Toyota Yaris', year:2022,
+    transmission:'automatic', fuel:'1.5 Petrol', price:40,
+    seats:5, doors:5, trunk:'286L', ac:true, gps:true,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69286fe7d60892f6d671e87d_ChatGPT%20Image%20Nov%2027%2C%202025%2C%2004_35_54%20PM.png',
+    category:'mid'
+  },
+  {
+    id:'toyota-yaris-2020', name:'Toyota Yaris', year:2020,
+    transmission:'automatic', fuel:'1.5 Petrol', price:40,
+    seats:5, doors:5, trunk:'286L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/698337ca87db34517f3a19ef_ChatGPT%20Image%20Feb%204%2C%202026%2C%2001_09_31%20PM.png',
+    category:'mid'
+  },
+  {
+    id:'toyota-yaris-hybrid', name:'Toyota Yaris Hybrid', year:2020,
+    transmission:'automatic', fuel:'1.5 Hybrid', price:40,
+    seats:5, doors:5, trunk:'286L', ac:true, gps:true,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/698337ca87db34517f3a19ef_ChatGPT%20Image%20Feb%204%2C%202026%2C%2001_09_31%20PM.png',
+    category:'mid'
+  },
+  {
+    id:'peugeot-308-cc', name:'Peugeot 308 CC Cabrio', year:2013,
+    transmission:'automatic', fuel:'1.6 Petrol', price:60,
+    seats:4, doors:2, trunk:'226L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69286eed14c5c9b4be4563fe_ChatGPT%20Image%20Nov%2027%2C%202025%2C%2004_31_48%20PM.png',
+    category:'premium'
+  },
+  {
+    id:'skoda-rapid', name:'Škoda Rapid Hatchback', year:2019,
+    transmission:'automatic', fuel:'1.0 TSI Petrol', price:40,
+    seats:5, doors:5, trunk:'415L', ac:true, gps:false,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69286c29efca0580c9fab6f1_a1a2c304-b9da-4c59-8ae9-34cdc0624394.png',
+    category:'mid'
+  },
+  {
+    id:'skoda-octavia-16', name:'Škoda Octavia', year:2019,
+    transmission:'automatic', fuel:'1.6 Diesel', price:50,
+    seats:5, doors:4, trunk:'590L', ac:true, gps:true,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69286aef9db365ef3103ccc8_ChatGPT%20Image%20Nov%2027%2C%202025%2C%2004_05_10%20PM.png',
+    category:'premium'
+  },
+  {
+    id:'skoda-octavia-20', name:'Škoda Octavia', year:2019,
+    transmission:'automatic', fuel:'2.0 Diesel', price:50,
+    seats:5, doors:4, trunk:'590L', ac:true, gps:true,
+    img:'https://cdn.prod.website-files.com/6925d051248ab419a77170f4/69286a743940b75fbf3cd4d3_ChatGPT%20Image%20Nov%2027%2C%202025%2C%2004_12_42%20PM.png',
+    category:'premium'
+  }
+];
+
+// ============================================================
+// ADDITIONAL SERVICES DATA
+// ============================================================
+const services = [
+  {icon:'🪑', key:'svc_seat', nameEn:'Child Seat', nameRu:'Детское кресло', nameMne:'Dječja sjedalica', priceEn:'€5/day', priceRu:'€5/день', priceMne:'€5/dan', descEn:'Safe and comfortable for children up to 18kg', descRu:'Безопасное и удобное для детей до 18кг', descMne:'Sigurno i udobno za djecu do 18kg', perDay:5},
+  {icon:'🛡️', key:'svc_cdw', nameEn:'Full Insurance (CDW)', nameRu:'Полная страховка (CDW)', nameMne:'Puno osiguranje (CDW)', priceEn:'€10/day', priceRu:'€10/день', priceMne:'€10/dan', descEn:'Full collision damage waiver protection', descRu:'Полная защита от повреждений при ДТП', descMne:'Potpuna zaštita od oštećenja', perDay:10},
+  {icon:'🌍', key:'svc_green', nameEn:'Green Card (Border Crossing)', nameRu:'Грин-карта (выезд за границу)', nameMne:'Zelena karta (prelaz granice)', priceEn:'€15 one-time', priceRu:'€15 разово', priceMne:'€15 jednokratno', descEn:'Required for travel to neighboring countries', descRu:'Необходима для поездок в соседние страны', descMne:'Potrebna za putovanje u susjedne zemlje', perDay:0, oneTime:15},
+  {icon:'📄', key:'svc_docs', nameEn:'Border Crossing Documents', nameRu:'Документы для выезда', nameMne:'Dokumenti za granicu', priceEn:'Free', priceRu:'Бесплатно', priceMne:'Besplatno', descEn:'Required documents prepared on request', descRu:'Необходимые документы по запросу', descMne:'Potrebni dokumenti na zahtjev', perDay:0, oneTime:0},
+  {icon:'✈️', key:'svc_tivat', nameEn:'Tivat Airport Delivery', nameRu:'Доставка в аэропорт Тиват', nameMne:'Dostava na aerodrom Tivat', priceEn:'€20 one-time', priceRu:'€20 разово', priceMne:'€20 jednokratno', descEn:'We bring the car directly to Tivat Airport', descRu:'Привезём автомобиль прямо в аэропорт Тиват', descMne:'Dovozimo auto direktno na aerodrom Tivat', perDay:0, oneTime:20},
+  {icon:'✈️', key:'svc_podg', nameEn:'Podgorica Airport Delivery', nameRu:'Доставка в аэропорт Подгорица', nameMne:'Dostava na aerodrom Podgorica', priceEn:'€30 one-time', priceRu:'€30 разово', priceMne:'€30 jednokratno', descEn:'We bring the car directly to Podgorica Airport', descRu:'Привезём автомобиль в аэропорт Подгорица', descMne:'Dovozimo auto na aerodrom Podgorica', perDay:0, oneTime:30},
+  {icon:'🚗', key:'svc_budva', nameEn:'Delivery to Budva', nameRu:'Доставка в Будву', nameMne:'Dostava u Budvu', priceEn:'€15 one-time', priceRu:'€15 разово', priceMne:'€15 jednokratno', descEn:'Car delivery to any address in Budva', descRu:'Доставка в любой адрес в Будве', descMne:'Dostava na bilo koju adresu u Budvi', perDay:0, oneTime:15},
+  {icon:'🚗', key:'svc_kotor', nameEn:'Delivery to Kotor', nameRu:'Доставка в Котор', nameMne:'Dostava u Kotor', priceEn:'€10 one-time', priceRu:'€10 разово', priceMne:'€10 jednokratno', descEn:'Car delivery to any address in Kotor', descRu:'Доставка в любой адрес в Которе', descMne:'Dostava na bilo koju adresu u Kotoru', perDay:0, oneTime:10},
+  {icon:'🚗', key:'svc_bar', nameEn:'Delivery to Bar', nameRu:'Доставка в Бар', nameMne:'Dostava u Bar', priceEn:'€20 one-time', priceRu:'€20 разово', priceMne:'€20 jednokratno', descEn:'Car delivery to any address in Bar', descRu:'Доставка в любой адрес в Баре', descMne:'Dostava na bilo koju adresu u Baru', perDay:0, oneTime:20}
+];
+
+// ============================================================
+// WHY US DATA
+// ============================================================
+const whyUsItems = [
+  {icon:'⚡', keyTitle:'wu_1t', keyDesc:'wu_1d'},
+  {icon:'✈️', keyTitle:'wu_2t', keyDesc:'wu_2d'},
+  {icon:'⛽', keyTitle:'wu_3t', keyDesc:'wu_3d'},
+  {icon:'🕐', keyTitle:'wu_4t', keyDesc:'wu_4d'},
+  {icon:'💳', keyTitle:'wu_5t', keyDesc:'wu_5d'},
+  {icon:'🏔️', keyTitle:'wu_6t', keyDesc:'wu_6d'},
+  {icon:'🔄', keyTitle:'wu_7t', keyDesc:'wu_7d'},
+  {icon:'🌍', keyTitle:'wu_8t', keyDesc:'wu_8d'}
+];
+
+const whyUsData = {
+  en: [
+    {t:'Fast Booking', d:'Quick reservation with no unnecessary bureaucracy.'},
+    {t:'Airport Delivery', d:'We bring your car to Tivat and Podgorica airports.'},
+    {t:'Fuel Efficient Cars', d:'Modern, well-maintained and economical vehicles.'},
+    {t:'24/7 Support', d:'We are always available whenever you need assistance.'},
+    {t:'No Hidden Fees', d:'Transparent, honest pricing from the start.'},
+    {t:'Local Knowledge', d:'We recommend the best routes and hidden gems.'},
+    {t:'Flexible Cancellation', d:'Plans change — contact us and we\'ll find a solution.'},
+    {t:'Cross-Border Travel', d:'We allow trips to neighboring countries with proper docs.'}
+  ],
+  ru: [
+    {t:'Быстрое бронирование', d:'Простой процесс без лишней бюрократии.'},
+    {t:'Доставка в аэропорт', d:'Привезём авто в аэропорты Тивата и Подгорицы.'},
+    {t:'Экономичные авто', d:'Современный и ухоженный автопарк.'},
+    {t:'Поддержка 24/7', d:'Всегда на связи, когда вам нужна помощь.'},
+    {t:'Без скрытых платежей', d:'Прозрачные и честные цены с самого начала.'},
+    {t:'Знание местности', d:'Подскажем лучшие маршруты и скрытые места.'},
+    {t:'Гибкая отмена', d:'Планы меняются — свяжитесь с нами, найдём решение.'},
+    {t:'Выезд за границу', d:'Разрешаем поездки в соседние страны с нужными документами.'}
+  ],
+  mne: [
+    {t:'Brza rezervacija', d:'Jednostavan proces bez nepotrebne birokratije.'},
+    {t:'Dostava na aerodrom', d:'Dostavljamo auto na aerodrome Tivat i Podgorica.'},
+    {t:'Ekonomična vozila', d:'Moderna i dobro održavana vozila.'},
+    {t:'Podrška 24/7', d:'Uvijek dostupni kada vam je potrebna pomoć.'},
+    {t:'Bez skrivenih naknada', d:'Transparentne i poštene cijene od početka.'},
+    {t:'Poznavanje terena', d:'Preporučujemo najbolje rute i skrivena mjesta.'},
+    {t:'Fleksibilni otkaz', d:'Planovi se mijenjaju — kontaktirajte nas.'},
+    {t:'Prelaz granice', d:'Dozvoljavamo putovanje u susjedne zemlje.'}
+  ]
+};
+
+// ============================================================
+// REVIEWS DATA
+// ============================================================
+const reviews = [
+  {
+    name:'Sarah M.', country:'🇩🇪 Germany', initials:'SM', stars:5,
+    text:'"Absolutely fantastic service! The car was spotless and ready when we arrived at Tivat airport. The team was incredibly friendly and helped us plan our route through Kotor and Budva. Will definitely rent again next summer!"'
+  },
+  {
+    name:'Marco Rossi', country:'🇮🇹 Italy', initials:'MR', stars:5,
+    text:'"Best car rental experience in Montenegro! We booked a Toyota Yaris for 7 days and it was perfect for exploring the winding coastal roads. Great price, clean car, and zero hidden fees. Highly recommended!"'
+  },
+  {
+    name:'Emma van der Berg', country:'🇳🇱 Netherlands', initials:'EB', stars:5,
+    text:'"We rented the Škoda Octavia for 10 days and explored the whole country. The car was in perfect condition and the team was available on WhatsApp whenever we had questions. 5 stars without hesitation!"'
+  },
+  {
+    name:'James Wilson', country:'🇬🇧 United Kingdom', initials:'JW', stars:5,
+    text:'"Rented the Peugeot 308 Cabrio for a long weekend — what a way to experience Montenegro! Drove along the coast with the roof down. The booking was done in minutes via WhatsApp. Brilliant service!"'
+  },
+  {
+    name:'Anastasia K.', country:'🇷🇺 Russia', initials:'AK', stars:5,
+    text:'"Очень удобный и честный сервис. Машина была в отличном состоянии, цены прозрачные, никаких скрытых платежей. Привезли авто прямо в аэропорт Тивата. Однозначно рекомендую всем!"'
+  }
+];
+
+// ============================================================
+// PRICE CALC HELPERS
+// ============================================================
+const discounts = [
+  {days:1, pct:0, label:'1'},
+  {days:3, pct:0.05, label:'3'},
+  {days:5, pct:0.10, label:'5'},
+  {days:7, pct:0.15, label:'7'},
+  {days:10, pct:0.20, label:'10'},
+  {days:14, pct:0.25, label:'14+'}
+];
+
+function calcPrice(basePrice, days) {
+  let pct = 0;
+  if (days >= 14) pct = 0.25;
+  else if (days >= 10) pct = 0.20;
+  else if (days >= 7) pct = 0.15;
+  else if (days >= 5) pct = 0.10;
+  else if (days >= 3) pct = 0.05;
+  return Math.round(basePrice * days * (1 - pct));
+}
+
+// ============================================================
+// BUILD UI
+// ============================================================
+function buildServicesGrid() {
+  const grid = document.getElementById('servicesGrid');
+  const lang = currentLang;
+  grid.innerHTML = services.map(s => {
+    const name = lang==='ru' ? s.nameRu : lang==='mne' ? s.nameMne : s.nameEn;
+    const price = lang==='ru' ? s.priceRu : lang==='mne' ? s.priceMne : s.priceEn;
+    const desc = lang==='ru' ? s.descRu : lang==='mne' ? s.descMne : s.descEn;
+    return `<div class="service-card animate-on-scroll">
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-info">
+        <h4>${name}</h4>
+        <div class="service-price">${price}</div>
+        <div class="service-desc">${desc}</div>
+      </div>
+    </div>`;
+  }).join('');
+  triggerObserver();
+}
+
+const whyUsStats = ['2 min', '2 airports', '€25', '24/7', '0', 'Expert', 'Flexible', '5 countries'];
+
+function buildWhyUs() {
+  const grid = document.getElementById('whyusGrid');
+  const data = whyUsData[currentLang] || whyUsData.en;
+  grid.innerHTML = whyUsItems.map((item, i) => {
+    const d = data[i];
+    return `<div class="whyus-card animate-on-scroll delay-${(i%4)+1}">
+      <div class="whyus-icon-wrap">${item.icon}</div>
+      <span class="whyus-stat">${whyUsStats[i]}</span>
+      <h4>${d.t}</h4>
+      <p>${d.d}</p>
+    </div>`;
+  }).join('');
+  triggerObserver();
+}
+
+function renderReviewCard(r) {
+  return `<div class="review-card">
+    <div class="review-stars">${'★'.repeat(r.stars)}</div>
+    <p class="review-text">${r.text}</p>
+    <div class="review-author">
+      <div class="review-avatar">${r.initials}</div>
+      <div>
+        <div class="review-name">${r.name}</div>
+        <div class="review-country">${r.country}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildReviews() {
+  const track = document.getElementById('reviewsTrack');
+  const CARD_W = 340, GAP = 22;
+  const oneSetPx = reviews.length * (CARD_W + GAP);
+  const dur = reviews.length * 6;
+  const oneSetHTML = reviews.map(renderReviewCard).join('');
+  track.innerHTML = oneSetHTML + oneSetHTML;
+  track.style.setProperty('--rev-dist', `-${oneSetPx}px`);
+  track.style.setProperty('--rev-dur', `${dur}s`);
+}
+
+function renderCarCard(car) {
+  const lang = currentLang;
+  const transLabel = lang==='ru' ? 'Автомат' : lang==='mne' ? 'Automatik' : 'Automatic';
+  const manLabel = lang==='ru' ? 'Механика' : lang==='mne' ? 'Manuelni' : 'Manual';
+  const trans = car.transmission === 'automatic' ? transLabel : manLabel;
+  const bookTxt = t('book_btn');
+  return `<div class="car-card" data-filter="${car.transmission} ${car.category}" onclick="openModal('${car.id}')">
+    <div class="car-image-wrap">
+      <img src="${car.img}" alt="${car.name}" loading="lazy">
+    </div>
+    <div class="car-body">
+      <div class="car-name">${car.name}</div>
+      <div class="car-year">${car.year}</div>
+      <div class="car-specs">
+        <span class="car-spec-tag"><i class="fas fa-cog"></i> ${trans}</span>
+        <span class="car-spec-tag"><i class="fas fa-gas-pump"></i> ${car.fuel}</span>
+        <span class="car-spec-tag"><i class="fas fa-users"></i> ${car.seats}</span>
+      </div>
+      <div class="car-footer">
+        <div class="car-price">€${car.price}<small>/day</small></div>
+        <button class="btn-book">${bookTxt}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// CAROUSEL CONTROLLER (manual scroll only — touch + mouse drag)
+// ============================================================
+const CARD_W = 260, GAP = 20, CARD_STEP = CARD_W + GAP;
+
+let carsOneSet = 0;
+
+function getViewport() { return document.getElementById('carsViewport'); }
+
+function buildCarsCarousel(filteredList) {
+  if (!filteredList || !filteredList.length) return;
+  carsOneSet = filteredList.length * CARD_STEP;
+  const oneSet = filteredList.map(renderCarCard).join('');
+  const track = document.getElementById('carsTrack');
+  track.innerHTML = oneSet;
+  const vp = getViewport();
+  if (vp) vp.scrollLeft = 0;
+}
+
+function initCarsCarousel() {
+  const vp = getViewport();
+  if (!vp) return;
+
+  // ---- ARROWS ----
+  document.getElementById('carsPrev').addEventListener('click', () => {
+    vp.scrollBy({ left: -CARD_STEP, behavior: 'smooth' });
+  });
+  document.getElementById('carsNext').addEventListener('click', () => {
+    vp.scrollBy({ left: CARD_STEP, behavior: 'smooth' });
+  });
+}
+
+function rebuildCarsGrid() {
+  buildCarsCarousel(cars);
+}
+
+function populateCalcSelect() {
+  const sel = document.getElementById('calcCar');
+  sel.innerHTML = `<option value="">${t('calc_select_car')}</option>`;
+  cars.forEach(car => {
+    const opt = document.createElement('option');
+    opt.value = car.id;
+    opt.textContent = `${car.name} (${car.year}) — €${car.price}/day`;
+    sel.appendChild(opt);
+  });
+}
+
+function rebuildPricesTable() {
+  const tbody = document.getElementById('pricesBody');
+  tbody.innerHTML = cars.map(car => {
+    const cells = discounts.map((d, i) => {
+      const p = Math.round(car.price * (1 - d.pct));
+      const saving = car.price * d.days - p;
+      const isBest = i === 3;
+      const cls = isBest ? ' class="col-best"' : '';
+      return `<td${cls}>€${p}${isBest ? '' : ''}</td>`;
+    }).join('');
+    return `<tr><td>${car.name} <span style="color:var(--gray);font-weight:400">(${car.year})</span></td>${cells}</tr>`;
+  }).join('');
+}
+
+// ============================================================
+// FILTERS
+// ============================================================
+let currentFilter = 'all';
+
+function applyCurrentFilter() {
+  const filtered = currentFilter === 'all'
+    ? cars
+    : cars.filter(c => `${c.transmission} ${c.category}`.includes(currentFilter));
+  buildCarsCarousel(filtered);
+  carsPos = 0;
+  carsLastTS = 0;
+  const track = getTrack();
+  if (track) track.style.transform = 'translateX(0)';
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    currentFilter = this.getAttribute('data-filter');
+    applyCurrentFilter();
+  });
+});
+
+// ============================================================
+// CALCULATOR
+// ============================================================
+let calcData = { carId: null, days: 0, total: 0 };
+
+function updateCalc() {
+  const carId = document.getElementById('calcCar').value;
+  const start = document.getElementById('calcStart').value;
+  const end = document.getElementById('calcEnd').value;
+  const totalEl = document.getElementById('calcTotal');
+  const noteEl = document.getElementById('calcNote');
+
+  if (!carId || !start || !end) {
+    totalEl.innerHTML = '<span>€</span>—';
+    noteEl.textContent = t('calc_hint');
+    calcData = { carId: null, days: 0, total: 0 };
+    return;
+  }
+
+  const car = cars.find(c => c.id === carId);
+  if (!car) return;
+  const d1 = new Date(start), d2 = new Date(end);
+  const days = Math.ceil((d2 - d1) / 86400000);
+  if (days <= 0) { totalEl.innerHTML = '<span>€</span>—'; noteEl.textContent = '⚠️ Invalid date range'; return; }
+
+  const total = calcPrice(car.price, days);
+  totalEl.innerHTML = `<span>€</span>${total}`;
+  noteEl.textContent = `${days} ${days===1 ? t('day_label') : t('days_label')} × €${car.price} (${getDiscountLabel(days)})`;
+  calcData = { carId, days, total, car, start, end };
+}
+
+function getDiscountLabel(days) {
+  if (days >= 14) return '-25%';
+  if (days >= 10) return '-20%';
+  if (days >= 7) return '-15%';
+  if (days >= 5) return '-10%';
+  if (days >= 3) return '-5%';
+  return 'base price';
+}
+
+['change','input'].forEach(ev => {
+  document.getElementById('calcCar').addEventListener(ev, updateCalc);
+  document.getElementById('calcStart').addEventListener(ev, updateCalc);
+  document.getElementById('calcEnd').addEventListener(ev, updateCalc);
+});
+
+function bookViaWhatsAppCalc() {
+  if (!calcData.carId) { alert('Please select a car and dates first.'); return; }
+  const msg = encodeURIComponent(
+    `${t('wa_msg_1')} ${calcData.car.name} (${calcData.car.year}) ${t('wa_msg_2')} ${calcData.start} ${t('wa_msg_3')} ${calcData.end}. ${t('wa_msg_4')}: €${calcData.total}`
+  );
+  window.open(`https://wa.me/38268466066?text=${msg}`, '_blank');
+}
+
+// ============================================================
+// CAR MODAL
+// ============================================================
+let activeCarId = null;
+let modalExtrasState = {};
+
+function openModal(carId) {
+  const car = cars.find(c => c.id === carId);
+  if (!car) return;
+  activeCarId = carId;
+  modalExtrasState = {};
+
+  document.getElementById('modalCarName').textContent = car.name;
+  document.getElementById('modalCarTitle').textContent = car.name;
+  document.getElementById('modalCarYear').textContent = `${car.year} · ${car.fuel}`;
+  document.getElementById('modalCarImg').src = car.img;
+  document.getElementById('modalCarImg').alt = car.name;
+
+  const lang = currentLang;
+  const transAuto = lang==='ru' ? 'Автомат' : lang==='mne' ? 'Automatik' : 'Automatic';
+  const transMan = lang==='ru' ? 'Механика' : lang==='mne' ? 'Manuelni' : 'Manual';
+  const trans = car.transmission === 'automatic' ? transAuto : transMan;
+
+  document.getElementById('modalSpecGrid').innerHTML = `
+    <div class="spec-item"><i class="fas fa-users"></i><div><div class="spec-value">${car.seats}</div><div class="spec-label">${t('spec_seats')}</div></div></div>
+    <div class="spec-item"><i class="fas fa-door-open"></i><div><div class="spec-value">${car.doors}</div><div class="spec-label">${t('spec_doors')}</div></div></div>
+    <div class="spec-item"><i class="fas fa-suitcase"></i><div><div class="spec-value">${car.trunk}</div><div class="spec-label">${t('spec_trunk')}</div></div></div>
+    <div class="spec-item"><i class="fas fa-cog"></i><div><div class="spec-value">${trans}</div><div class="spec-label">${t('spec_trans')}</div></div></div>
+    <div class="spec-item"><i class="fas fa-gas-pump"></i><div><div class="spec-value">${car.fuel}</div><div class="spec-label">${t('spec_fuel')}</div></div></div>
+    <div class="spec-item"><i class="fas fa-snowflake"></i><div><div class="spec-value">${car.ac ? t('yes') : t('no')}</div><div class="spec-label">${t('spec_ac')}</div></div></div>
+    <div class="spec-item"><i class="fas fa-location-dot"></i><div><div class="spec-value">${car.gps ? t('yes') : t('no')}</div><div class="spec-label">${t('spec_gps')}</div></div></div>
+  `;
+
+  document.getElementById('modalPricePills').innerHTML = discounts.map(d => {
+    const price = Math.round(car.price * (1 - d.pct));
+    const saveStr = d.pct > 0 ? `-${Math.round(d.pct*100)}%` : '';
+    return `<div class="price-pill">
+      <span class="pp-days">${d.label} ${d.label==='1' ? t('day_label') : t('days_label')}</span>
+      <span class="pp-amount">€${price}</span>
+      ${saveStr ? `<span class="pp-save">${saveStr}</span>` : '<span class="pp-save">&nbsp;</span>'}
+    </div>`;
+  }).join('');
+
+  const extrasGrid = document.getElementById('modalExtras');
+  extrasGrid.innerHTML = services.filter(s => s.perDay > 0 || s.oneTime > 0).map(s => {
+    const name = lang==='ru' ? s.nameRu : lang==='mne' ? s.nameMne : s.nameEn;
+    const price = lang==='ru' ? s.priceRu : lang==='mne' ? s.priceMne : s.priceEn;
+    return `<label class="extra-item" onclick="toggleExtra('${s.key}', ${s.perDay}, ${s.oneTime||0})">
+      <input type="checkbox" id="extra_${s.key}" onchange="calcModalTotal()">
+      <span class="extra-name">${name}</span>
+      <span class="extra-price-tag">${price}</span>
+    </label>`;
+  }).join('');
+
+  document.getElementById('modalStart').value = '';
+  document.getElementById('modalEnd').value = '';
+  document.getElementById('modalTotal').textContent = '—';
+  document.getElementById('modalBreakdown').textContent = '';
+
+  document.getElementById('modalStart').addEventListener('change', calcModalTotal);
+  document.getElementById('modalEnd').addEventListener('change', calcModalTotal);
+
+  document.getElementById('carModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  history.pushState({carId}, '', `/cars/${carId}`);
+}
+
+function toggleExtra(key, perDay, oneTime) {
+  modalExtrasState[key] = { perDay, oneTime };
+  calcModalTotal();
+}
+
+function calcModalTotal() {
+  const car = cars.find(c => c.id === activeCarId);
+  if (!car) return;
+  const start = document.getElementById('modalStart').value;
+  const end = document.getElementById('modalEnd').value;
+  const totalEl = document.getElementById('modalTotal');
+  const breakEl = document.getElementById('modalBreakdown');
+
+  if (!start || !end) { totalEl.textContent = '—'; breakEl.textContent = ''; return; }
+  const d1 = new Date(start), d2 = new Date(end);
+  const days = Math.ceil((d2 - d1) / 86400000);
+  if (days <= 0) { totalEl.textContent = '—'; breakEl.textContent = ''; return; }
+
+  let carTotal = calcPrice(car.price, days);
+  let extrasTotal = 0;
+  let breakdown = [];
+
+  document.querySelectorAll('#modalExtras input[type="checkbox"]').forEach(cb => {
+    if (cb.checked) {
+      const key = cb.id.replace('extra_', '');
+      const svc = services.find(s => s.key === key);
+      if (svc) {
+        const extra = (svc.perDay || 0) * days + (svc.oneTime || 0);
+        extrasTotal += extra;
+        breakdown.push(`+€${extra}`);
+      }
+    }
+  });
+
+  const total = carTotal + extrasTotal;
+  totalEl.textContent = total;
+  breakEl.innerHTML = `€${carTotal} car<br>${breakdown.join('<br>')}`;
+}
+
+function closeModal() {
+  document.getElementById('carModal').classList.remove('open');
+  document.body.style.overflow = '';
+  activeCarId = null;
+  if (history.state && history.state.carId) {
+    history.pushState({}, '', '/');
+  }
+}
+
+function bookModalWhatsApp() {
+  const car = cars.find(c => c.id === activeCarId);
+  if (!car) return;
+  const start = document.getElementById('modalStart').value;
+  const end = document.getElementById('modalEnd').value;
+  const total = document.getElementById('modalTotal').textContent;
+  const carStr = `${car.name} (${car.year})`;
+
+  let extras = [];
+  document.querySelectorAll('#modalExtras input[type="checkbox"]').forEach(cb => {
+    if (cb.checked) {
+      const key = cb.id.replace('extra_', '');
+      const svc = services.find(s => s.key === key);
+      if (svc) {
+        const lang = currentLang;
+        extras.push(lang==='ru' ? svc.nameRu : lang==='mne' ? svc.nameMne : svc.nameEn);
+      }
+    }
+  });
+
+  let msg = `${t('wa_msg_1')} ${carStr}`;
+  if (start && end) msg += ` ${t('wa_msg_2')} ${start} ${t('wa_msg_3')} ${end}`;
+  if (extras.length) msg += `\n+ ${extras.join(', ')}`;
+  if (total !== '—') msg += `\n${t('wa_msg_4')}: €${total}`;
+
+  window.open(`https://wa.me/38268466066?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+window.addEventListener('popstate', function(e) {
+  if (!e.state || !e.state.carId) {
+    const modal = document.getElementById('carModal');
+    if (modal.classList.contains('open')) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      activeCarId = null;
+    }
+  }
+});
+
+document.getElementById('carModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ============================================================
+// NAVBAR & SCROLL
+// ============================================================
+const navbar = document.getElementById('navbar');
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.addEventListener('scroll', function() {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+burger.addEventListener('click', function() {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ============================================================
+// LANGUAGE SWITCHER
+// ============================================================
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    setLang(this.getAttribute('data-lang'));
+    buildServicesGrid();
+    buildWhyUs();
+  });
+});
+
+// ============================================================
+// SCROLL ANIMATIONS
+// ============================================================
+function triggerObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.animate-on-scroll:not(.visible)').forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// SET DEFAULTS FOR DATE INPUTS
+// ============================================================
+function setDefaultDates() {
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const weekLater = new Date(today);
+  weekLater.setDate(weekLater.getDate() + 7);
+
+  const fmt = d => d.toISOString().split('T')[0];
+  document.getElementById('calcStart').min = fmt(today);
+  document.getElementById('calcEnd').min = fmt(tomorrow);
+  document.getElementById('modalStart').min = fmt(today);
+  document.getElementById('modalEnd').min = fmt(tomorrow);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  rebuildCarsGrid();
+  initCarsCarousel();
+  populateCalcSelect();
+  rebuildPricesTable();
+  buildServicesGrid();
+  buildWhyUs();
+  buildReviews();
+  setDefaultDates();
+  triggerObserver();
+
+  if (window.location.pathname.startsWith('/cars/')) {
+    const carId = window.location.pathname.split('/cars/')[1];
+    const car = cars.find(c => c.id === carId);
+    if (car) setTimeout(() => openModal(car.id), 300);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
